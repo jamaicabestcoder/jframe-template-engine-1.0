@@ -1,40 +1,50 @@
 {
   "Jframe Variable": {
     "prefix": "jvar",
-    "body": ["{{ ${1:variable} }}"],
-    "description": "Insert Jframe variable"
+    "body": ["[[ ${1:variable} ]]"],
+    "description": "Insert Jframe variable (escaped)"
   },
   "Jframe Raw Variable": {
     "prefix": "jraw",
-    "body": ["{{{ ${1:variable} }}}"],
-    "description": "Insert Jframe raw variable"
+    "body": ["[[[ ${1:variable} ]]]"],
+    "description": "Insert Jframe raw variable (unescaped)"
   },
   "Jframe If Statement": {
     "prefix": "jif",
     "body": [
-      "{{#if ${1:condition}}}",
+      "[[#if ${1:condition}]]",
       "\t${2:content}",
-      "{{/if}}"
+      "[[/if]]"
     ],
     "description": "Insert Jframe if statement"
   },
   "Jframe Each Loop": {
     "prefix": "jeach",
     "body": [
-      "{{#each ${1:items}}}",
-      "\t${2:{{ this }}}",
-      "{{/each}}"
+      "[[#each ${1:items}]]",
+      "\t${2:[[ this.${3:property} ]]}",
+      "[[/each]]"
     ],
     "description": "Insert Jframe each loop"
   },
   "Jframe Data Bind": {
     "prefix": "jbind",
     "body": ["data-bind=\"${1:property}\""],
-    "description": "Insert data-bind attribute"
+    "description": "Insert data-bind attribute for two-way binding"
   },
-  "Jframe Complex Condition": {
+  "Jframe Condition with Operator": {
     "prefix": "jcond",
-    "body": ["({{${1:operator}} ${2:left} ${3:right}})"],
-    "description": "Insert complex condition"
+    "body": ["([[#if (${1:eq} ${2:left} ${3:right})]]", "\t${4:content}", "[[/if]])"],
+    "description": "Insert Jframe condition with comparison operator (eq, neq, gt, gte, lt, lte, and, or)"
+  },
+  "Jframe Index Variable": {
+    "prefix": "jindex",
+    "body": ["[[ @index ]]"],
+    "description": "Insert current index inside each loop"
+  },
+  "Jframe This Reference": {
+    "prefix": "jthis",
+    "body": ["[[ this ]]"],
+    "description": "Insert current item reference inside each loop"
   }
 }
